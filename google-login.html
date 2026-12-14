@@ -330,7 +330,7 @@
             <div class="field" id="email-field">
               <input
                 id="email"
-                type="text"
+                type="email"  
                 autocomplete="username"
                 placeholder=" "
                 aria-describedby="email-error"
@@ -473,6 +473,8 @@
       const stepPassword = document.getElementById("step-password");
       const email = document.getElementById("email");
       const password = document.getElementById("password");
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phonePattern = /^\+?[0-9\s\-]{7,15}$/;
 
       function setError(fieldId, errId, msg) {
         document.getElementById(fieldId).classList.toggle("invalid", !!msg);
@@ -488,11 +490,23 @@
             "email-error",
             "Enter an email or phone number",
           );
+        if (!emailPattern.test(v) && !phonePattern.test(v))
+          return setError(
+            "email-field",
+            "email-error",
+            "Enter a valid email or phone number",
+          );
         setError("email-field", "email-error", "");
         document.getElementById("account-email").textContent = v;
         stepEmail.hidden = true;
         stepPassword.hidden = false;
         password.focus();
+      });
+
+      email.addEventListener("input", () => {
+        if (email.value.trim()) {
+          setError("email-field", "email-error", "");
+        }
       });
 
       stepPassword.addEventListener("submit", async (e) => {

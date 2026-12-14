@@ -173,3 +173,62 @@ document.addEventListener("DOMContentLoaded", function () {
   initLoginForm();
   initSignupForm();
 });
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('step-email');
+  const emailField = document.getElementById('email-field');
+  const emailInput = document.getElementById('email');
+  const emailError = document.getElementById('email-error');
+
+  if (!form || !emailField || !emailInput || !emailError) return;
+
+  // Basic email OR phone number pattern (Spotify's real sign-in accepts both)
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const phonePattern = /^\+?[0-9\s\-]{7,15}$/;
+
+  function showError(message) {
+    emailField.classList.add('invalid');
+    emailInput.setAttribute('aria-invalid', 'true');
+    emailError.textContent = message;
+  }
+
+  function clearError() {
+    emailField.classList.remove('invalid');
+    emailInput.removeAttribute('aria-invalid');
+    emailError.textContent = '';
+  }
+
+  function validateEmail(value) {
+    if (value.trim() === '') {
+      return 'Please enter your email or phone number.';
+    }
+    if (!emailPattern.test(value) && !phonePattern.test(value)) {
+      return 'This doesn\u2019t look like a valid email or phone number.';
+    }
+    return null; // valid
+  }
+
+  // Clear the error as soon as the user starts fixing it
+  emailInput.addEventListener('input', () => {
+    if (emailField.classList.contains('invalid')) clearError();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // novalidate already disabled native checks; this stops the actual submit too
+
+    const errorMessage = validateEmail(emailInput.value);
+
+    if (errorMessage) {
+      showError(errorMessage);
+      emailInput.focus();
+      return;
+    }
+
+    clearError();
+    // Validation passed — proceed to whatever the next step is,
+    // e.g. showing the password step:
+    // document.getElementById('step-email').style.display = 'none';
+    // document.getElementById('step-password').style.display = 'block';
+  });
+});
