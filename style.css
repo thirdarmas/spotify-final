@@ -12,7 +12,9 @@ body {
   :scope {
     background: #121212;
     color: #fff;
-    font-family: "Circular Std", "Spotify Mix", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family:
+      "Circular Std", "Spotify Mix", "Helvetica Neue", Helvetica, Arial,
+      sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -317,4 +319,41 @@ body {
 
 .passwordless-button:hover {
   text-decoration: underline;
+}
+
+/* red border */
+.password-input.has-error input,
+input.has-error {
+  border-color: #e91429;
+  box-shadow: 0 0 0 1px #e91429;
+}
+
+/* error message */
+.password-status.is-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #f15e6c;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.password-status.is-error svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.password-input.has-error input,
+.password-input.has-error input:focus,
+input.has-error,
+input.has-error:focus {
+  outline: none;
+  border-color: #e91429;
+  box-shadow: none;
 }

@@ -13,7 +13,10 @@ function setupVisibilityToggle(passwordInput) {
     passwordInput.type = showPassword ? "text" : "password";
 
     toggle.setAttribute("aria-pressed", String(showPassword));
-    toggle.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+    toggle.setAttribute(
+      "aria-label",
+      showPassword ? "Hide password" : "Show password",
+    );
   });
 }
 
@@ -45,10 +48,50 @@ function initLoginForm() {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
-    if (!email || !password) {
-      status.textContent = "Enter both your email and password.";
+    const errorIcon = `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M12 7.5v5.5"></path>
+    <circle cx="12" cy="16.5" r="0.8" fill="currentColor"></circle>
+  </svg>`;
+
+    function showFieldError(input, message) {
+      clearFieldErrors();
+      const target = input.closest(".password-input") || input;
+      target.classList.add("has-error");
+      status.innerHTML = errorIcon + "<span>" + message + "</span>";
+      status.classList.add("is-error");
+      input.focus();
+    }
+
+    function clearFieldErrors() {
+      document
+        .querySelectorAll(".has-error")
+        .forEach((el) => el.classList.remove("has-error"));
+      status.classList.remove("is-error");
+      status.innerHTML = "";
+    }
+
+    // sa loob ng submit handler:
+    if (!email) {
+      showFieldError(
+        document.getElementById("account-email"),
+        "Please enter your email.",
+      );
       return;
     }
+    if (!password) {
+      showFieldError(
+        document.getElementById("account-password"),
+        "Please enter your password.",
+      );
+      return;
+    }
+
+    // tanggalin ung error pag nag-type ulit
+    ["account-email", "account-password"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", clearFieldErrors);
+    });
 
     sessionStorage.setItem("authEmail", email);
 
