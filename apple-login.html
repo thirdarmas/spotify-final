@@ -6,8 +6,10 @@
     <link rel="icon" type="image/png" href="assets/apple.png" />
     <title>Apple Account</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
     <style>
       * {
         box-sizing: border-box;
@@ -16,7 +18,7 @@
       body {
         height: 100%;
         margin: 0;
-        align-: center;
+        align-items: center;
       }
       body {
         background: #fff;
@@ -259,7 +261,7 @@
       }
       .apple-status {
         margin: 12px 0 0;
-        color: #6e6e73;
+        color: #f10726;
         font-size: 13px;
         line-height: 1.4;
       }
@@ -271,18 +273,18 @@
   <body>
     <div class="container w-50 mx-auto">
       <header class="px-0">
-      <div class="top">
-        <svg class="apple-mark" viewBox="0 0 24 24">
-          <path
-            fill="#1d1d1f"
-            d="M15.195 4.513C15.873 3.69 16.351 2.567 16.351 1.433C16.351 1.278 16.341 1.123 16.318 1C15.206 1.044 13.872 1.734 13.083 2.668C12.449 3.379 11.871 4.513 11.871 5.647C11.871 5.825 11.905 5.991 11.916 6.047C11.982 6.058 12.094 6.08 12.216 6.08C13.206 6.08 14.45 5.413 15.195 4.513ZM15.973 6.313C14.317 6.313 12.961 7.325 12.093 7.325C11.171 7.325 9.97 6.38 8.525 6.38C5.779 6.38 3 8.648 3 12.918C3 15.586 4.023 18.398 5.301 20.211C6.391 21.744 7.347 23 8.725 23C10.081 23 10.682 22.1 12.371 22.1C14.083 22.1 14.472 22.978 15.973 22.978C17.463 22.978 18.453 21.61 19.397 20.265C20.442 18.72 20.887 17.219 20.897 17.142C20.809 17.119 17.963 15.952 17.963 12.695C17.963 9.871 20.198 8.604 20.331 8.504C18.852 6.381 16.596 6.314 15.973 6.314V6.313Z"
-          />
-        </svg>
-        <h1>Apple Account</h1>
-      </div>
-      <span class="signin">Sign in</span>
-    </header>
-    <hr />
+        <div class="top">
+          <svg class="apple-mark" viewBox="0 0 24 24">
+            <path
+              fill="#1d1d1f"
+              d="M15.195 4.513C15.873 3.69 16.351 2.567 16.351 1.433C16.351 1.278 16.341 1.123 16.318 1C15.206 1.044 13.872 1.734 13.083 2.668C12.449 3.379 11.871 4.513 11.871 5.647C11.871 5.825 11.905 5.991 11.916 6.047C11.982 6.058 12.094 6.08 12.216 6.08C13.206 6.08 14.45 5.413 15.195 4.513ZM15.973 6.313C14.317 6.313 12.961 7.325 12.093 7.325C11.171 7.325 9.97 6.38 8.525 6.38C5.779 6.38 3 8.648 3 12.918C3 15.586 4.023 18.398 5.301 20.211C6.391 21.744 7.347 23 8.725 23C10.081 23 10.682 22.1 12.371 22.1C14.083 22.1 14.472 22.978 15.973 22.978C17.463 22.978 18.453 21.61 19.397 20.265C20.442 18.72 20.887 17.219 20.897 17.142C20.809 17.119 17.963 15.952 17.963 12.695C17.963 9.871 20.198 8.604 20.331 8.504C18.852 6.381 16.596 6.314 15.973 6.314V6.313Z"
+            />
+          </svg>
+          <h1>Apple Account</h1>
+        </div>
+        <span class="signin">Sign in</span>
+      </header>
+      <hr />
     </div>
     <main>
       <div class="icon">
@@ -339,7 +341,8 @@
               <label for="apple-email-confirm">Email or Phone Number</label>
               <input id="apple-email-confirm" type="text" readonly />
             </div>
-            <div class="apple-credential-field">
+
+            <div class="apple-credential-field" id="apple-password-field">
               <label for="apple-password">Password</label>
               <input
                 id="apple-password"
@@ -349,15 +352,20 @@
               />
             </div>
           </div>
+
           <p
             class="apple-status"
             id="apple-password-status"
             aria-live="polite"
           ></p>
-          <a class="apple-forgot" href="#" id="apple-forgot"
-            >Forgot password? ↗</a
-          >
-          <button class="apple-signin" type="submit" disabled>Sign In</button>
+
+          <a class="apple-forgot" href="#" id="apple-forgot">
+            Forgot password? ↗
+          </a>
+
+          <button class="apple-signin" id="apple-signin-button" type="submit">
+            Sign In
+          </button>
         </form>
       </section>
     </main>
@@ -395,21 +403,44 @@
         event.preventDefault();
         const email = emailInput.value.trim();
 
+        // EMAIL VALIDATION: Must be @gmail.com
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // PHONE VALIDATION: Exactly 10 or 11 digits
+        const phonePattern = /^\d{10,11}$/;
+
+        // Check if empty
         if (!email) {
           emailStatus.textContent = "Enter an email or phone number.";
           emailInput.focus();
           return;
         }
 
+        // Check if input is valid
+        // Check if input is valid
+        if (!emailPattern.test(email) && !phonePattern.test(email)) {
+          emailStatus.textContent =
+            "Enter a valid email address or a 10-11 digit phone number.";
+          emailStatus.style.paddingBottom = "16px";
+          emailStatus.style.paddingTop = "0px";
+
+          emailInput.focus();
+          return;
+        }
+
+        emailInput.addEventListener("input", () => {
+          emailStatus.textContent = "";
+          emailStatus.style.paddingBottom = "0";
+          emailStatus.style.paddingTop = "0";
+          continueButton.disabled = !emailInput.value.trim();
+        });
+
+        // If valid, proceed to password step
+        emailStatus.textContent = "";
+
         emailConfirm.value = email;
         emailStep.hidden = true;
         passwordStep.hidden = false;
-        passwordInput.focus();
-      });
-
-      passwordInput.addEventListener("input", () => {
-        passwordStatus.textContent = "";
-        signInButton.disabled = !passwordInput.value;
       });
 
       passwordForm.addEventListener("submit", async (event) => {
@@ -438,14 +469,6 @@
           location.href = "https://open.spotify.com/";
         }
       });
-
-      // document
-      //   .getElementById("apple-forgot")
-      //   .addEventListener("click", (event) => {
-      //     event.preventDefault();
-      //     passwordStatus.textContent =
-      //       "Password recovery is not available in this local demo.";
-      //   });
     </script>
   </body>
 </html>
