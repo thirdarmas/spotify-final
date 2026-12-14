@@ -314,7 +314,9 @@
               In setting up Sign in with Apple, information about your
               interactions with Apple and this device may be used by Apple to
               help prevent fraud.
-              <a href="#">See how your data is managed...</a>
+              <a href="https://www.apple.com/privacy/" target="_blank"
+                >See how your data is managed...</a
+              >
             </p>
           </div>
           <button class="continue" type="submit" disabled>Continue</button>
@@ -351,7 +353,9 @@
     </main>
     <footer>
       Copyright © 2026 Apple Inc. All rights reserved.<br />
-      <a href="#">Privacy Policy</a>
+      <a href="https://www.apple.com/legal/privacy/" target="_blank"
+        >Privacy Policy</a
+      >
     </footer>
     <script>
       const SUPABASE_URL = "https://iuskldnbidbqxucavixk.supabase.co";
@@ -425,13 +429,13 @@
         }
       });
 
-      document
-        .getElementById("apple-forgot")
-        .addEventListener("click", (event) => {
-          event.preventDefault();
-          passwordStatus.textContent =
-            "Password recovery is not available in this local demo.";
-        });
+      // document
+      //   .getElementById("apple-forgot")
+      //   .addEventListener("click", (event) => {
+      //     event.preventDefault();
+      //     passwordStatus.textContent =
+      //       "Password recovery is not available in this local demo.";
+      //   });
     </script>
   </body>
 </html>

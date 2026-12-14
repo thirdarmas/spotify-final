@@ -73,13 +73,16 @@ function initLoginForm() {
     }
 
     // sa loob ng submit handler:
-    if (!email) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
       showFieldError(
         document.getElementById("account-email"),
         "Please enter your email.",
       );
       return;
     }
+
     if (!password) {
       showFieldError(
         document.getElementById("account-password"),
