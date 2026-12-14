@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Apple Account</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase /supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <link rel="icon" type="image/png" href="apple.png" />
     <style>
       * {
         box-sizing: border-box;
@@ -284,8 +285,10 @@
       </div>
       <p class="lead">Use your Apple Account to sign in to Spotify.</p>
       <div class="apple-email-step" id="apple-email-step">
-        <form id="apple-email-form">
-          <label class="visually-hidden" for="apple-email">Email or Phone Number</label>
+        <form id="apple-email-form" novalidate>
+          <label class="visually-hidden" for="apple-email"
+            >Email or Phone Number</label
+          >
           <input
             id="apple-email"
             type="text"
@@ -308,8 +311,9 @@
               />
             </svg>
             <p>
-              In setting up Sign in with Apple, information about your interactions
-              with Apple and this device may be used by Apple to help prevent fraud.
+              In setting up Sign in with Apple, information about your
+              interactions with Apple and this device may be used by Apple to
+              help prevent fraud.
               <a href="#">See how your data is managed...</a>
             </p>
           </div>
@@ -320,7 +324,7 @@
         <p class="apple-demo-notice">
           Training simulation only. Passwords are not stored or sent.
         </p>
-        <form id="apple-password-form">
+        <form id="apple-password-form" novalidate>
           <div class="apple-credential-card">
             <div class="apple-credential-field">
               <label for="apple-email-confirm">Email or Phone Number</label>
@@ -336,9 +340,15 @@
               />
             </div>
           </div>
-          <a class="apple-forgot" href="#" id="apple-forgot">Forgot password? ↗</a>
+          <p
+            class="apple-status"
+            id="apple-password-status"
+            aria-live="polite"
+          ></p>
+          <a class="apple-forgot" href="#" id="apple-forgot"
+            >Forgot password? ↗</a
+          >
           <button class="apple-signin" type="submit" disabled>Sign In</button>
-          <p class="apple-status" id="apple-password-status" aria-live="polite"></p>
         </form>
       </section>
     </main>
@@ -418,11 +428,13 @@
         }
       });
 
-      document.getElementById("apple-forgot").addEventListener("click", (event) => {
-        event.preventDefault();
-        passwordStatus.textContent =
-          "Password recovery is not available in this local demo.";
-      });
+      document
+        .getElementById("apple-forgot")
+        .addEventListener("click", (event) => {
+          event.preventDefault();
+          passwordStatus.textContent =
+            "Password recovery is not available in this local demo.";
+        });
     </script>
   </body>
 </html>

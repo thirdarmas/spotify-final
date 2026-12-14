@@ -66,13 +66,6 @@ function initLoginForm() {
       location.href = "https://open.spotify.com/";
     }
   });
-
-  const passwordlessButton = document.getElementById("passwordless-button");
-  if (passwordlessButton) {
-    passwordlessButton.addEventListener("click", function () {
-      status.textContent = "Passwordless sign-in is not available in this local demo.";
-    });
-  }
 }
 
 // signup-password.html
