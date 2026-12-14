@@ -1,0 +1,320 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+@scope (body.spotify-page) {
+  :scope {
+    background: #121212;
+    color: #fff;
+    font-family: "Circular Std", "Spotify Mix", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    width: 324px;
+    max-width: calc(100% - 32px);
+    margin-top: 103px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+  }
+  .logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    margin: 20px 0 40px;
+    text-align: center;
+  }
+  form {
+    width: 100%;
+  }
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  input {
+    width: 100%;
+    height: 48px;
+    background: #121212;
+    border: 1px solid #cfcfcf;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 16px;
+    padding: 0 12px;
+    outline: none;
+  }
+  input:hover {
+    border-color: #fff;
+  }
+  input:focus {
+    border-color: #fff;
+    box-shadow: 0 0 0 1px #fff;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    height: 48px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .primary {
+    background: #1ed760;
+    color: #000;
+    border: 0;
+    margin-top: 16px;
+  }
+  .primary:hover {
+    background: #3be477;
+    transform: scale(1.02);
+  }
+  .signup {
+    margin-top: 64px;
+    text-align: center;
+    color: #b3b3b3;
+    font-size: 16px;
+  }
+  .signup a {
+    display: block;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 21px;
+    letter-spacing: -0.03em;
+    font-size: 16px;
+  }
+  .signup a:hover {
+    text-decoration: underline;
+  }
+  footer {
+    width: 324px;
+    max-width: calc(100% - 32px);
+    text-align: center;
+    color: #b3b3b3;
+    font-size: 11px;
+    line-height: 17px;
+    padding: 0 0 30px;
+    margin-top: 40px;
+  }
+  footer a {
+    color: #b3b3b3;
+  }
+  @media (max-width: 400px) {
+    h1 {
+      font-size: 40px;
+    }
+  }
+}
+
+@scope (body.login-page) {
+  h1 {
+    white-space: nowrap;
+  }
+}
+
+.password-page {
+  min-height: 100vh;
+  background: #121212;
+  color: #fff;
+  display: block;
+  font-family:
+    "Circular Std", "Spotify Mix", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.password-panel {
+  width: 324px;
+  max-width: calc(100% - 32px);
+  margin: 12px auto 0;
+}
+
+.back-link {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  color: #b3b3b3;
+}
+
+.back-link svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.password-panel h1 {
+  margin: 20px 0 20px;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.demo-notice {
+  margin: 0 0 20px;
+  padding: 9px 10px;
+  border: 1px solid #1ed760;
+  border-radius: 4px;
+  color: #b3f5c8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.password-panel label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.password-panel input {
+  width: 100%;
+  height: 48px;
+  margin: 0 0 18px;
+  padding: 0 12px;
+  border: 1px solid #727272;
+  border-radius: 4px;
+  background: #121212;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.password-panel input:focus {
+  border-color: #fff;
+  outline: 1px solid #fff;
+}
+
+.password-panel input[readonly] {
+  color: #e5e5e5;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  padding-right: 52px;
+}
+
+.visibility-toggle {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  display: grid;
+  width: 40px;
+  height: 38px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #b3b3b3;
+  cursor: pointer;
+}
+
+.visibility-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.visibility-toggle .eye-slash {
+  display: none;
+}
+
+.visibility-toggle[aria-pressed="false"] .eye-slash {
+  display: block;
+}
+
+.password-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: -2px;
+  border: 0;
+  border-radius: 999px;
+  background: #1ed760;
+  color: #000;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.password-submit:hover {
+  background: #3be477;
+}
+
+.password-submit:disabled {
+  background: #9be7b4;
+  cursor: not-allowed;
+}
+
+.password-submit:not(:disabled) {
+  cursor: pointer;
+}
+
+.password-status {
+  margin: 12px 0 0;
+  color: #b3f5c8;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.signup-demo-notice {
+  margin: 0 0 18px;
+  padding: 9px 10px;
+  border: 1px solid #1ed760;
+  border-radius: 4px;
+  color: #b3f5c8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.passwordless-button {
+  display: block;
+  margin: 34px auto 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.passwordless-button:hover {
+  text-decoration: underline;
+}

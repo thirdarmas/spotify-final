@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Database Test</title>
+</head>
+<body>
+
+    <h1>Supabase Connection Test</h1>
+
+    <button onclick="testConnection()">
+        Test Connection
+    </button>
+
+    <p id="result"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <script>
+        async function testConnection() {
+            const { data, error } = await db
+                .from("connection_test")
+                .select("message")
+                .limit(1)
+                .single();
+
+            if (error) {
+                document.getElementById("result")
+                    .textContent = error.message;
+            } else {
+                document.getElementById("result")
+                    .textContent = data.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
