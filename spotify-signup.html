@@ -35,8 +35,8 @@
         align-items: center;
       }
       .logo {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
       }
       .logo svg {
         width: 100%;
@@ -44,11 +44,11 @@
         display: block;
       }
       h1 {
-        font-size: 48px;
-        line-height: 1.1;
+        font-size: 47px;
+        line-height: 1.2;
         font-weight: 800;
         letter-spacing: -0.06em;
-        margin: 20px 0 40px;
+        margin: 16px 0 40px;
         text-align: center;
       }
       form {
@@ -87,6 +87,9 @@
       }
       input.invalid:focus {
         box-shadow: 0 0 0 1px #f15e6b;
+      }
+      .banner {
+        padding-left: 25px;
       }
       .field-error {
         display: none;
@@ -203,7 +206,7 @@
         max-width: calc(100% - 32px);
         text-align: center;
         color: #b3b3b3;
-        font-size: 11px;
+        font-size: 11.5px;
         line-height: 17px;
         padding: 0 0 30px;
         margin-top: 40px;
@@ -232,7 +235,7 @@
           />
         </svg>
       </div>
-      <h1>Sign up to start listening</h1>
+      <h1>Sign up to <br>start listening</h1>
       <form id="emailForm" novalidate>
         <label for="email">Email address</label>
         <input
@@ -321,7 +324,7 @@
             fill="#EA4335"
           ></path>
         </svg>
-        Sign up with Google
+        <p class="banner">Sign up with Google</p>
       </button>
       <button
         class="btn social"
@@ -334,13 +337,14 @@
             fill="white"
           ></path>
         </svg>
-        Sign up with Apple
+        <p class="banner">Sign up with Apple</p>
       </button>
       <div class="signup">
         Already have an account?<a href="index.html">Log in</a>
       </div>
     </main>
     <footer>
+<<<<<<< Updated upstream
       This site is protected by reCAPTCHA and the Google
       <a
         href="https://policies.google.com/privacy?client_theme=dark"
@@ -356,6 +360,10 @@
         >Terms of Service</a
       >
       apply.
+=======
+      This site is protected by reCAPTCHA and the Google <br>
+      <a href="https://policies.google.com/privacy?client_theme=dark" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms?client_theme=dark" target="_blank" rel="noopener">Terms of Service</a> apply.
+>>>>>>> Stashed changes
     </footer>
     <script>
       document
