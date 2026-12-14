@@ -310,7 +310,7 @@ body {
   line-height: 1.4;
 }
 
-/* .passwordless-button {
+.passwordless-button {
   display: block;
   margin: 34px auto 0;
   border: 0;
@@ -323,7 +323,7 @@ body {
 
 .passwordless-button:hover {
   text-decoration: underline;
-} */
+} 
 
 /* red border */
 .password-input.has-error input,
