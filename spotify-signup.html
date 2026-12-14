@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="assets/spotify-black.png" />
     <title>Spotify</title>
     <style>
       * {
@@ -242,20 +243,49 @@
           required
         />
         <p class="field-error" id="formMsg" role="alert">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="8" x2="12" y2="13" />
-            <circle cx="12" cy="16" r="0.75" fill="currentColor" stroke="none" />
+            <circle
+              cx="12"
+              cy="16"
+              r="0.75"
+              fill="currentColor"
+              stroke="none"
+            />
           </svg>
           <span id="formMsgText"></span>
         </p>
-        <p class="existing-account-banner" id="existingAccountBanner" role="alert">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <p
+          class="existing-account-banner"
+          id="existingAccountBanner"
+          role="alert"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="8" x2="12" y2="13" />
-            <circle cx="12" cy="16" r="0.75" fill="currentColor" stroke="none" />
+            <circle
+              cx="12"
+              cy="16"
+              r="0.75"
+              fill="currentColor"
+              stroke="none"
+            />
           </svg>
-          <span>This address is already linked to an existing account. To continue, <a href="index.html">log in</a>.</span>
+          <span
+            >This address is already linked to an existing account. To continue,
+            <a href="index.html">log in</a>.</span
+          >
         </p>
         <button class="btn primary" type="submit">Next</button>
       </form>
@@ -312,7 +342,20 @@
     </main>
     <footer>
       This site is protected by reCAPTCHA and the Google
-      <a href="https://policies.google.com/privacy?client_theme=dark" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms?client_theme=dark" target="_blank" rel="noopener">Terms of Service</a> apply.
+      <a
+        href="https://policies.google.com/privacy?client_theme=dark"
+        target="_blank"
+        rel="noopener"
+        >Privacy Policy</a
+      >
+      and
+      <a
+        href="https://policies.google.com/terms?client_theme=dark"
+        target="_blank"
+        rel="noopener"
+        >Terms of Service</a
+      >
+      apply.
     </footer>
     <script>
       document
@@ -345,7 +388,7 @@
           }
           if (!emailPattern.test(email)) {
             showFormatError(
-              "This email is invalid. Make sure it's written like example@email.com"
+              "This email is invalid. Make sure it's written like example@email.com",
             );
             return;
           }
@@ -358,7 +401,9 @@
       document.getElementById("email").addEventListener("input", function () {
         this.classList.remove("invalid");
         document.getElementById("formMsg").classList.remove("show");
-        document.getElementById("existingAccountBanner").classList.remove("show");
+        document
+          .getElementById("existingAccountBanner")
+          .classList.remove("show");
       });
     </script>
   </body>
