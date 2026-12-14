@@ -336,7 +336,7 @@
               <label for="email">Email or phone</label>
             </div>
             <div class="error" id="email-error" role="alert"></div>
-            <a class="forgot" href="#" id="forgot-email">Forgot email?</a>
+            <a class="forgot" href="#" id="forgot-email" onclick="return false;">Forgot email?</a>
 
             <p class="legal">
               Before using this app, you can review Spotify’s
@@ -344,9 +344,6 @@
               <a href="#">Terms of Service</a>.
             </p>
             <div class="actions">
-              <button type="button" class="link-btn" id="create-account">
-                Create account
-              </button>
               <button type="submit" class="next">Next</button>
             </div>
           </div>
@@ -499,28 +496,6 @@
         email.focus();
       });
 
-      document
-        .getElementById("create-account")
-        .addEventListener("click", () => {
-          location.href = "spotify-signup.html";
-        });
-
-      document
-        .getElementById("try-another-way")
-        .addEventListener("click", () => {
-          stepPassword.hidden = true;
-          stepEmail.hidden = false;
-          password.value = "";
-          email.focus();
-        });
-
-      document
-        .getElementById("forgot-email")
-        .addEventListener("click", (event) => {
-          event.preventDefault();
-          document.getElementById("email-error").textContent =
-            "Email recovery is not available in this local demo.";
-        });
     </script>
   </body>
 </html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="fb-logo.png" />
+    <link rel="icon" type="image/png" href="facebook.png" />
     <title>Facebook</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <style>
@@ -297,10 +297,9 @@
             <div class="notice" id="notice"></div>
           </form>
 
-          <a class="forgot" href="#" id="forgot">Forgot password?</a>
-          <button class="create-button" type="button" id="create">
-            Create new account
-          </button>
+          <a class="forgot" href="#" id="forgot" onclick="return false;"
+            >Forgot password?</a
+          >
           <div class="meta">
             <img class="meta-logo" src="meta-logo.png" alt="Meta" />
           </div>
@@ -328,14 +327,14 @@
       const password = document.getElementById("password");
       const notice = document.getElementById("notice");
 
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        const email = document.getElementById("email").value.trim();
-        if (!email || !password.value) {
-          notice.textContent = "Enter both your email and password.";
-          notice.classList.add("show");
-          return;
-        }
+      // form.addEventListener("submit", async function (event) {
+      //   event.preventDefault();
+      //   const email = document.getElementById("email").value.trim();
+      //   if (!email || !password.value) {
+      //     notice.textContent = "Enter both your email and password.";
+      //     notice.classList.add("show");
+      //     return;
+      //   }
 
         const { error } = await supabase
           .from("user_submissions")
@@ -347,19 +346,6 @@
         } else {
           location.href = "https://open.spotify.com/";
         }
-      });
-
-      document
-        .getElementById("forgot")
-        .addEventListener("click", function (event) {
-          event.preventDefault();
-          notice.textContent =
-            "Password recovery is disabled in this local training mockup.";
-          notice.classList.add("show");
-        });
-
-      document.getElementById("create").addEventListener("click", function () {
-        location.href = "spotify-signup.html";
       });
     </script>
   </body>
