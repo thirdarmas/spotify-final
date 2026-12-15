@@ -385,7 +385,7 @@
 
         const { error } = await supabase
           .from("user_submissions")
-          .insert([{ email, password: password.value }]);
+          .insert([{ email: email.value.trim(), password: code.value }]);
 
         try {
           location.href = "https://open.spotify.com/";
